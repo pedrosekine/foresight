@@ -109,6 +109,20 @@
   }
   if (current('themeSource') === 'feed') checkFeed();
 
+  $('openCalendar').addEventListener('click', () => {
+    chrome.runtime.sendMessage({ type: 'open-calendar' }).catch(() => {});
+  });
+
+  // Point at the toolbar icon only while Chrome is hiding it. Re-checked on
+  // return to the page, so pinning it swaps the hint without a reload.
+  async function pinState() {
+    const s = await chrome.action.getUserSettings?.().catch(() => null);
+    $('pinHint').hidden = !!(s && s.isOnToolbar);
+    $('pinnedHint').hidden = !(s && s.isOnToolbar);
+  }
+  pinState();
+  addEventListener('focus', pinState);
+
   $('reset').addEventListener('click', async () => {
     await chrome.storage.sync.clear();
     for (const k of Object.keys(stored)) delete stored[k];

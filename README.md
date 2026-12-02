@@ -25,17 +25,21 @@ left, the controls actually worth keeping at the right.
 1. Install the extension. Until it is on the Chrome Web Store: download or
    clone this repository, open `chrome://extensions`, turn on **Developer
    mode**, click **Load unpacked** and pick the `extension/` folder.
-2. Open [outlook.cloud.microsoft/calendar](https://outlook.cloud.microsoft/calendar)
-   and sign in.
-3. In Chrome's menu choose **Cast, save and share → Install page as app**.
+2. A welcome page opens. Click **Open the calendar** and sign in.
 
-Open it from your launcher like any other app. That window is reduced;
-Outlook in an ordinary tab is left exactly as it was.
+That window is reduced; Outlook in an ordinary tab is left exactly as it was.
+Next time, click foresight's toolbar icon (pin it from the puzzle-piece menu):
+it opens that window, or brings it forward if it is already open.
 
-The extension's toolbar button does the same without installing anything:
-it opens the calendar in a window of its own, or focuses that window if it is
-already open. Right-click the button for **Options**: hours on screen, start
-hour, colour palette, and whether to also apply in normal tabs.
+Two other ways in, both on the same page (right-click the icon, **Options**):
+
+- **In a normal tab.** Tick *Also reduce the calendar in ordinary tabs*. Tabs
+  on `/calendar` are reduced; mail and the rest of Outlook are not. The choice
+  is made when the page loads, so a tab that starts on mail and moves to the
+  calendar inside Outlook needs a reload.
+- **As an installed app**, for a launcher or dock icon of its own: open
+  [outlook.cloud.microsoft/calendar](https://outlook.cloud.microsoft/calendar),
+  then Chrome's menu, **Cast, save and share → Install page as app**.
 
 **How it tells the app from a tab.** A window opened as an installed web app,
 with `--app=`, or as an extension popup reports `display-mode: standalone`
@@ -225,7 +229,7 @@ to take them, unless an event form is open in it.
 | Hour the day opens at | `6` | where the grid sits on load |
 | Palette | Outlook's own | a bundled palette, or the Omarchy feed |
 | Feed URL | `http://127.0.0.1:8787/theme.json` | where the feed is |
-| Also apply in normal browser tabs | off | reduce every Outlook tab, not just the app |
+| Also reduce the calendar in ordinary tabs | off | reduce Outlook tabs on `/calendar` too, not just the app window; mail is left alone |
 | Start on the calendar | on | an installed Outlook app opens on mail; send it on |
 | View to open on | week | day, week, work week, month, or Outlook's own default; applied on the window's first load, however the app was installed |
 | Past events fade to | 90% | past events turn grey and fade a little; below 90% their text falls under WCAG AA contrast |

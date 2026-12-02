@@ -31,7 +31,14 @@
   const settings = sync || {};
   const cache = local || {};
 
-  if (!standalone && !flagged && !settings.applyInTabs) return;
+  // The tab setting means "my calendar tab", not "every Outlook tab": it
+  // used to reduce mail too, which hides the rail and leaves a mail tab
+  // with no way around. Decided at document start like everything here, so
+  // a tab that starts on mail and moves to the calendar inside Outlook
+  // picks it up at its next reload.
+  const calendarTab = settings.applyInTabs && /^\/calendar(\/|$)/.test(location.pathname);
+
+  if (!standalone && !flagged && !calendarTab) return;
 
   // The app is a calendar. An installed Outlook web app starts on mail, so
   // in app mode the mail landing is sent straight on to the calendar —

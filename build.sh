@@ -27,7 +27,7 @@ node --check foresight.user.js
 
 mkdir -p dist
 rm -f "dist/foresight-$VERSION.zip"
-(cd extension && zip -qr "../dist/foresight-$VERSION.zip" . -x 'icons/icon.svg')
+(cd extension && zip -qr "../dist/foresight-$VERSION.zip" . -x 'icons/icon.svg' -x '*.DS_Store')
 
 echo "foresight.user.js            $(wc -c < foresight.user.js) bytes, v$VERSION"
 echo "dist/foresight-$VERSION.zip  $(wc -c < "dist/foresight-$VERSION.zip") bytes"

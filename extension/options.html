@@ -7,31 +7,42 @@
 <main>
   <h1>foresight <small>a better outlook</small></h1>
 
-  <section>
-    <h2>Use it as an app</h2>
+  <section class="start">
+    <button id="openCalendar" type="button" class="primary">Open the calendar</button>
     <p>
-      The reduction applies to Outlook opened <strong>as an app</strong>: a window
-      without tabs or an address bar. Ordinary Outlook tabs are left alone.
+      Outlook's calendar opens in a window of its own, reduced. Sign in there
+      the first time. In it, press <kbd>?</kbd> for the keys; <kbd>c</kbd>
+      adds an event: type the title, press Enter.
     </p>
-    <ol>
-      <li>Open <a href="https://outlook.cloud.microsoft/calendar/" target="_blank" rel="noopener">outlook.cloud.microsoft/calendar</a> and sign in.</li>
-      <li>In Chrome's menu choose <em>Cast, save and share</em> → <em>Install page as app</em>.</li>
-      <li>Open it from your launcher like any other app.</li>
-    </ol>
-    <p>
-      Or click the extension's toolbar button, which opens the calendar in a
-      window of its own, and focuses it if one is already open. Chrome hides
-      new buttons behind the puzzle-piece icon; pin foresight there to keep it
-      in view.
+    <p id="pinHint" hidden>
+      Next time, click foresight's icon in the toolbar. Chrome hides new icons
+      behind the puzzle-piece icon: pin foresight there to keep it in view.
     </p>
-    <p>
-      In the calendar, press <kbd>?</kbd> for the keys. <kbd>c</kbd> adds an
-      event: type the title, press Enter.
+    <p id="pinnedHint" hidden>
+      Next time, click foresight's icon in the toolbar.
     </p>
     <label class="check">
-      <input type="checkbox" id="landOnCalendar">
-      Start on the calendar when the app opens on mail
+      <input type="checkbox" id="applyInTabs">
+      Also reduce the calendar in ordinary tabs
     </label>
+    <p class="hint">
+      For using it in a normal tab at
+      <a href="https://outlook.cloud.microsoft/calendar/" target="_blank" rel="noopener">outlook.cloud.microsoft/calendar</a>.
+      Mail and the rest of Outlook stay as they are. Reload a calendar tab
+      that was already open.
+    </p>
+    <details>
+      <summary>Install it as an app instead</summary>
+      <p>For a launcher or dock icon of its own:</p>
+      <ol>
+        <li>Open <a href="https://outlook.cloud.microsoft/calendar/" target="_blank" rel="noopener">outlook.cloud.microsoft/calendar</a> and sign in.</li>
+        <li>In Chrome's menu choose <em>Cast, save and share</em> → <em>Install page as app</em>.</li>
+      </ol>
+    </details>
+  </section>
+
+  <section>
+    <h2>Calendar</h2>
     <label>
       View to open on
       <select id="landingView">
@@ -43,8 +54,8 @@
       </select>
     </label>
     <label class="check">
-      <input type="checkbox" id="applyInTabs">
-      Also apply in normal browser tabs
+      <input type="checkbox" id="landOnCalendar">
+      Start on the calendar when the app opens on mail
     </label>
     <label class="check">
       <input type="checkbox" id="showReminders">

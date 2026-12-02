@@ -56,7 +56,7 @@ chrome.tabs.query({ url: OUTLOOK_TABS })
 // cost this whole thing exists to avoid — so an existing app window is
 // brought forward instead. Only chromeless windows count; a calendar open
 // in an ordinary tab is the user's tab, not the app.
-chrome.action.onClicked.addListener(async () => {
+async function openCalendar() {
   const tabs = await chrome.tabs.query({ url: CALENDAR_TABS });
   for (const tab of tabs) {
     const win = await chrome.windows.get(tab.windowId).catch(() => null);
@@ -75,7 +75,9 @@ chrome.action.onClicked.addListener(async () => {
     width: 1280,
     height: 900,
   });
-});
+}
+
+chrome.action.onClicked.addListener(() => { openCalendar(); });
 
 // First run. Installing used to do nothing visible: ordinary tabs are left
 // alone on purpose, and the toolbar button starts hidden behind Chrome's
@@ -88,6 +90,12 @@ chrome.runtime.onInstalled.addListener(({ reason }) => {
 });
 
 chrome.runtime.onMessage.addListener((msg, _sender, respond) => {
+  // The options page's "Open the calendar" button: the same launch as the
+  // toolbar button, so a new user can start before finding the icon.
+  if (msg && msg.type === 'open-calendar') {
+    openCalendar().then(() => respond({ ok: true }), () => respond({ ok: false }));
+    return true;
+  }
   if (!msg || msg.type !== 'fetch-theme') return false;
   fetchTheme(msg.url).then(respond, () => respond({ ok: false }));
   return true;   // answered asynchronously
